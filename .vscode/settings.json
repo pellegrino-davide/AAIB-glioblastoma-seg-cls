@@ -1,0 +1,19 @@
+{
+  "files.watcherExclude": {
+    "**/data/**": true,
+    "**/checkpoints/**": true,
+    "**/outputs/**": true,
+    "**/.venv/**": true
+  },
+  "search.exclude": {
+    "**/data/**": true,
+    "**/checkpoints/**": true,
+    "**/outputs/**": true,
+    "**/.venv/**": true
+  },
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}"
+  ],
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true
+}

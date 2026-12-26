@@ -221,3 +221,45 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ==========================================
+# AAIB Project-specific ignores
+# ==========================================
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Data (keep splits and README tracked)
+data/*
+!data/README.md
+!data/splits/
+
+# Medical imaging & raw dataset formats
+*.nii
+*.nii.gz
+*.dcm
+*.mha
+*.mhd
+*.raw
+*.nrrd
+
+# Model checkpoints & weights
+checkpoints/*
+!checkpoints/.gitkeep
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.keras
+*.onnx
+*.safetensors
+
+# Experiment outputs, logs & figures generated locally
+outputs/*
+!outputs/.gitkeep
+wandb/
+mlruns/
+tb_logs/
+lightning_logs/
+

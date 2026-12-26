@@ -1,0 +1,30 @@
+# Configurazione per Task 1: Tumor Segmentation (1a: Total Tumor, 1b: Subregions)
+experiment_name: seg_baseline
+
+task:
+  mode: subregions  # opzioni: "total_tumor" (1a) | "subregions" (1b)
+
+data:
+  patch_size: [128, 128, 128]
+  batch_size: 2
+  num_workers: 4
+  augmentation: true
+
+model:
+  architecture: unet3d  # da definire dopo scelta framework (es. MONAI UNet / SegResNet / SwinUNETR)
+  in_channels: 4        # T1, T1ce, T2, FLAIR
+  out_channels: 4       # background + 3 subregioni (o 2 per total tumor)
+
+training:
+  epochs: 100
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-5
+  loss: dice_ce
+  early_stopping_patience: 15
+
+evaluation:
+  metrics:
+    - dice
+    - iou
+    - hd
+    - hd95

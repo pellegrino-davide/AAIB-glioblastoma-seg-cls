@@ -1,0 +1,33 @@
+# Configurazione condivisa del progetto AAIB
+project:
+  name: aaib-glioblastoma-seg-cls
+  seed: 42
+
+colab:
+  default_drive_dir: /content/drive/MyDrive/AAIB_Project
+
+dataset:
+  images_dirname: training_images
+  metadata_filename: training_metadata.xlsx
+  splits_file: data/splits/splits.csv
+  voxel_spacing_mm: [1.0, 1.0, 1.0]
+
+  # Colonne reali di training_metadata.xlsx
+  columns:
+    patient_id: ID
+    mgmt_label: MGMT value
+    cohort_id: Cohort ID
+
+  # Nomi file reali dentro training_images/<ID>/
+  modality_files:
+    T1: t1.nii.gz
+    T1ce: t1ce.nii.gz
+    T2: t2.nii.gz
+    FLAIR: flair.nii.gz
+  mask_file: seg.nii.gz
+
+  # Verificare i valori interi effettivi delle etichette in seg.nii.gz durante l'EDA
+  subregions:
+    - necrotic_core
+    - enhancing_tumor
+    - flair_hyperintensity
