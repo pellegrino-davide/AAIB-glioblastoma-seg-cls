@@ -126,7 +126,7 @@
 - **Configs / Inputs**:
   - `training_metadata.xlsx` (`1,384` rows)
   - `training_images/<ID>/{t1,t1ce,t2,flair,seg}.nii.gz`
-  - Runtime settings: `USE_CACHE=True`, `NUM_WORKERS=8`, `RANDOM_SEED=42`, `INTENSITY_SAMPLE_PER_COHORT=None` (full dataset)
+  - Runtime settings: `USE_CACHE=True`, `NUM_WORKERS=4`, `RANDOM_SEED=42`, `INTENSITY_SAMPLE_PER_COHORT=None` (full dataset)
 - **Outputs / Artifacts** *(saved under `<OUTPUTS_DIR>/eda_deep_dive/`)*:
   - Cached tables: `patient_inventory.csv`, `header_audit.csv`, `seg_stats.csv`, `mri_intensity_stats.csv`, `tumor_spatial_heatmap.npz`
   - Auto-generated report: `eda_deep_dive_summary.md`
