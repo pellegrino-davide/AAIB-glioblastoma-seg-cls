@@ -1,11 +1,11 @@
-# Dipendenze aggiuntive per Google Colab.
-# NON include torch, tensorflow, numpy, pandas, scikit-learn, matplotlib, nibabel
-# perché sono già preinstallati su Colab e ottimizzati per la GPU CUDA del runtime.
+# Additional dependencies for Google Colab.
+# Does NOT include torch, tensorflow, numpy, pandas, scikit-learn, matplotlib, nibabel
+# because they are already pre-installed on Colab and optimized for the runtime's CUDA GPU.
 
 SimpleITK>=2.3
 python-dotenv>=1.0
 openpyxl>=3.1
 
-# Decommentare in base al framework scelto dal gruppo:
+# Uncomment based on the framework chosen by the team:
 # monai>=1.3
 # captum>=0.7

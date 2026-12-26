@@ -1,10 +1,10 @@
 # Notebooks (`notebooks/`)
 
-Regole del gruppo per evitare conflitti di merge su Git:
-1. Usare i notebook solo per **EDA**, **ispezione visiva** (esempi di augmentation, maschere, XAI) e **generazione figure per il report**.
-2. Mettere tutta la logica riusabile (preprocessing, dataset, modelli, metriche, XAI) dentro `src/` e importarla qui.
-3. Preferire nomi numerati e chiari, ad esempio:
+Team rules to avoid Git merge conflicts:
+1. Use notebooks only for **EDA**, **visual inspection** (augmentation examples, masks, XAI), and **generating figures for the report**.
+2. Put all reusable logic (preprocessing, dataset, models, metrics, XAI) inside `src/` and import it here.
+3. Prefer numbered and clear filenames, for example:
    - `01_eda_dataset.ipynb`
    - `02_check_augmentation.ipynb`
    - `03_report_figures.ipynb`
-4. Prima di fare commit, pulire gli output molto pesanti se non strettamente necessari.
+4. Before committing, clear very large outputs if not strictly necessary.

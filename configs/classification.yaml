@@ -1,11 +1,11 @@
-# Configurazione per Task 2 & 3: MGMT Promoter Methylation Classification
-# Include supporto per baseline supervised e strategie semi/self-supervised sui pazienti unlabelled
+# Configuration for Task 2 & 3: MGMT Promoter Methylation Classification
+# Includes support for supervised baseline and semi/self-supervised strategies on unlabelled patients
 experiment_name: cls_mgmt_baseline
 
 task:
-  use_unlabelled: false       # true per Task 3 (es. pseudo-labeling, self-supervised pretraining, multi-task)
-  ssl_method: none            # opzioni es: "none" | "pseudo_labeling" | "self_supervised" | "multitask"
-  use_tumor_roi_crop: true    # usare la maschera (true o predetta) per croppare il tumore
+  use_unlabelled: false       # true for Task 3 (e.g., pseudo-labeling, self-supervised pretraining, multi-task)
+  ssl_method: none            # example options: "none" | "pseudo_labeling" | "self_supervised" | "multitask"
+  use_tumor_roi_crop: true    # use the mask (true or predicted) to crop the tumor
 
 data:
   input_size: [128, 128, 128]
@@ -14,9 +14,9 @@ data:
   augmentation: true
 
 model:
-  architecture: resnet3d      # da definire dopo scelta framework
-  in_channels: 4              # 4 modalità MRI (o + maschera)
-  num_classes: 1              # classificazione binaria (methylated=1, unmethylated=0)
+  architecture: resnet3d      # to be defined after choosing the framework
+  in_channels: 4              # 4 MRI modalities (or + mask)
+  num_classes: 1              # binary classification (methylated=1, unmethylated=0)
 
 training:
   epochs: 50

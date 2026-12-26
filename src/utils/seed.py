@@ -1,4 +1,4 @@
-"""Utility per fissare i seed e garantire riproducibilità tra gli esperimenti del gruppo."""
+"""Utilities for fixing random seeds and ensuring reproducibility across team experiments."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import random
 
 
 def set_seed(seed: int = 42) -> None:
-    """Imposta il seed per Python, NumPy e (se presenti) PyTorch / TensorFlow."""
+    """Set the random seed for Python, NumPy, and (if installed) PyTorch / TensorFlow."""
     random.seed(seed)
     os.environ["PYTHONHASHSEED"] = str(seed)
 

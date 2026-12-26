@@ -1,12 +1,12 @@
-"""Pipeline di inferenza end-to-end per la finestra di 24 ore sul test set cieco.
+"""End-to-end inference pipeline for the 24-hour window on the blind test set.
 
-Al momento della consegna di report + codice, verrà fornito un test set privo di maschere
-e label MGMT. Questo script deve:
-1. Caricare le scansioni MRI dal test set applicando lo stesso identico preprocessing del training.
-2. Generare e salvare le maschere di segmentazione nello stesso formato/convenzione del training set.
-3. Generare e salvare le predizioni MGMT (0/1) nello stesso formato del file metadata del training set.
+Upon submitting the report + code, a test set without masks and MGMT labels
+will be provided. This script must:
+1. Load the MRI scans from the test set applying the exact same preprocessing as in training.
+2. Generate and save the segmentation masks in the same format/convention as the training set.
+3. Generate and save the MGMT predictions (0/1) in the same format as the training metadata file.
 
-Esempio:
+Example:
     python -m scripts.predict_test \\
         --test-dir /path/to/test_images \\
         --seg-ckpt checkpoints/seg_best.pt \\
@@ -21,11 +21,11 @@ from pathlib import Path
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Inferenza end-to-end sul test set (consegna entro 24h).")
-    parser.add_argument("--test-dir", type=Path, required=True, help="Cartella con le MRI di test.")
-    parser.add_argument("--seg-ckpt", type=Path, required=True, help="Checkpoint modello di segmentazione finale.")
-    parser.add_argument("--cls-ckpt", type=Path, required=True, help="Checkpoint modello di classificazione finale.")
-    parser.add_argument("--output-dir", type=Path, required=True, help="Cartella dove salvare maschere e predizioni.")
+    parser = argparse.ArgumentParser(description="End-to-end inference on the test set (24h delivery).")
+    parser.add_argument("--test-dir", type=Path, required=True, help="Folder containing test MRI scans.")
+    parser.add_argument("--seg-ckpt", type=Path, required=True, help="Final segmentation model checkpoint.")
+    parser.add_argument("--cls-ckpt", type=Path, required=True, help="Final classification model checkpoint.")
+    parser.add_argument("--output-dir", type=Path, required=True, help="Folder where masks and predictions will be saved.")
     return parser.parse_args()
 
 
@@ -34,7 +34,7 @@ def main() -> None:
     print(f"[predict_test] Test dir: {args.test_dir}")
     print(f"[predict_test] Output dir: {args.output_dir}")
     raise NotImplementedError(
-        "Implementare e testare sul validation set PRIMA della consegna del report."
+        "Implement and test on the validation set BEFORE submitting the report."
     )
 
 

@@ -4,10 +4,10 @@
 numpy>=1.26
 scipy>=1.12
 pandas>=2.2
-openpyxl>=3.1          # Lettura/scrittura training_metadata.xlsx e predizioni test set
-scikit-learn>=1.4      # Balanced accuracy, F1, ROC/AUC, Confusion matrix, split stratificati
-nibabel>=5.2           # I/O volumi MRI NIfTI (.nii / .nii.gz)
-SimpleITK>=2.3         # Utile per preprocessing/metriche 3D (es. Hausdorff Distance)
+openpyxl>=3.1          # Read/write training_metadata.xlsx and test set predictions
+scikit-learn>=1.4      # Balanced accuracy, F1, ROC/AUC, Confusion matrix, stratified splits
+nibabel>=5.2           # NIfTI MRI volume I/O (.nii / .nii.gz)
+SimpleITK>=2.3         # Useful for 3D preprocessing/metrics (e.g., Hausdorff Distance)
 matplotlib>=3.8
 seaborn>=0.13
 PyYAML>=6.0
@@ -17,18 +17,18 @@ ipykernel>=6.29
 jupyterlab>=4.1
 
 # ==========================================
-# Deep Learning Framework (scegliere in gruppo e decommentare)
+# Deep Learning Framework (choose as a group and uncomment)
 # ==========================================
-# --- Opzione A (Consigliata per MRI 3D): PyTorch + MONAI ---
+# --- Option A (Recommended for 3D MRI): PyTorch + MONAI ---
 # torch>=2.2
 # torchvision>=0.17
-# monai>=1.3           # Trasformazioni 3D, UNet/SwinUNETR, Dice/HD95 già pronte
-# captum>=0.7          # XAI per PyTorch (Integrated Gradients, Grad-CAM, ecc.)
+# monai>=1.3           # Ready-to-use 3D transforms, UNet/SwinUNETR, Dice/HD95
+# captum>=0.7          # XAI for PyTorch (Integrated Gradients, Grad-CAM, etc.)
 
-# --- Opzione B: TensorFlow / Keras ---
+# --- Option B: TensorFlow / Keras ---
 # tensorflow>=2.16
 
 # ==========================================
-# Dev / Code quality (opzionale)
+# Dev / Code quality (optional)
 # ==========================================
 # ruff>=0.6

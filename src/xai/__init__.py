@@ -1,1 +1,1 @@
-"""Metodi di Explainable AI (XAI) per entrambi i task (segmentazione e classificazione)."""
+"""Explainable AI (XAI) methods for both tasks (segmentation and classification)."""

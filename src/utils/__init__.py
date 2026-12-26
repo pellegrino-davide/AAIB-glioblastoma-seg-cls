@@ -1,1 +1,1 @@
-"""Utility condivise: riproducibilità (seed), I/O volumi MRI, export figure e predizioni."""
+"""Shared utilities: reproducibility (seed), MRI volume I/O, figure and prediction export."""

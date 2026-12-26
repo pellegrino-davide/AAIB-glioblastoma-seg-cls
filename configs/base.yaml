@@ -1,4 +1,4 @@
-# Configurazione condivisa del progetto AAIB
+# Shared configuration for the AAIB project
 project:
   name: aaib-glioblastoma-seg-cls
   seed: 42
@@ -12,13 +12,13 @@ dataset:
   splits_file: data/splits/splits.csv
   voxel_spacing_mm: [1.0, 1.0, 1.0]
 
-  # Colonne reali di training_metadata.xlsx
+  # Actual columns of training_metadata.xlsx
   columns:
     patient_id: ID
     mgmt_label: MGMT value
     cohort_id: Cohort ID
 
-  # Nomi file reali dentro training_images/<ID>/
+  # Actual filenames inside training_images/<ID>/
   modality_files:
     T1: t1.nii.gz
     T1ce: t1ce.nii.gz
@@ -26,7 +26,7 @@ dataset:
     FLAIR: flair.nii.gz
   mask_file: seg.nii.gz
 
-  # Verificare i valori interi effettivi delle etichette in seg.nii.gz durante l'EDA
+  # Verify the actual integer label values in seg.nii.gz during EDA
   subregions:
     - necrotic_core
     - enhancing_tumor

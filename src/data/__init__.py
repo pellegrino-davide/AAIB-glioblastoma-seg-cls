@@ -1,1 +1,1 @@
-"""Modulo per caricamento dati MRI, preprocessing, augmentations e gestione split."""
+"""Module for MRI data loading, preprocessing, augmentations, and split management."""

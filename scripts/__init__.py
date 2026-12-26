@@ -1,1 +1,1 @@
-"""Script CLI eseguibili del progetto AAIB."""
+"""Executable CLI scripts for the AAIB project."""

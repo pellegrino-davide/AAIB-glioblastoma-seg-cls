@@ -1,11 +1,11 @@
-"""Gestione centralizzata di path e configurazioni YAML/.env.
+"""Centralized management of paths and YAML/.env configurations.
 
-Permette di eseguire lo stesso codice sia in locale (macOS/Windows/Linux) sia
-su Google Colab senza modificare il codice:
-- In locale: legge `.env` (se presente) o usa `./data`, `./checkpoints`, `./outputs`.
-- Su Google Colab: se Google Drive è montato e `/content/drive/MyDrive/AAIB_Project`
-  esiste (e le variabili d'ambiente non sono state impostate manualmente), usa
-  automaticamente quella cartella per dati, checkpoint e output persistenti.
+Allows running the exact same code both locally (macOS/Windows/Linux) and
+on Google Colab without modifying the code:
+- Locally: reads `.env` (if present) or defaults to `./data`, `./checkpoints`, `./outputs`.
+- On Google Colab: if Google Drive is mounted and `/content/drive/MyDrive/AAIB_Project`
+  exists (and environment variables have not been manually set), it automatically
+  uses that folder for persistent data, checkpoints, and outputs.
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ DEFAULT_COLAB_DRIVE_DIR = Path("/content/drive/MyDrive/AAIB_Project")
 
 
 def is_colab() -> bool:
-    """Ritorna True se il codice sta girando dentro un runtime Google Colab."""
+    """Return True if the code is running inside a Google Colab runtime."""
     return "COLAB_RELEASE_TAG" in os.environ or Path("/content/drive").exists()
 
 
@@ -76,12 +76,12 @@ class ProjectPaths:
 
 
 def load_yaml_config(config_path: str | Path) -> dict[str, Any]:
-    """Carica un file di configurazione YAML."""
+    """Load a YAML configuration file."""
     try:
         import yaml
     except ImportError as exc:
         raise ImportError(
-            "PyYAML non è installato. Installa le dipendenze con `pip install -r requirements.txt`."
+            "PyYAML is not installed. Install dependencies with `pip install -r requirements.txt`."
         ) from exc
 
     path = Path(config_path)

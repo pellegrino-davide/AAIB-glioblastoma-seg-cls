@@ -1,1 +1,1 @@
-"""Architetture di segmentazione (1a/1b) e classificazione MGMT (supervised e semi/self-supervised)."""
+"""Segmentation (1a/1b) and MGMT classification (supervised and semi/self-supervised) architectures."""

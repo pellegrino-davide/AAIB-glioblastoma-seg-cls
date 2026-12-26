@@ -1,1 +1,1 @@
-"""Package principale del progetto AAIB Glioblastoma Segmentation & Classification."""
+"""Main package for the AAIB Glioblastoma Segmentation & Classification project."""

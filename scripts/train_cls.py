@@ -1,9 +1,9 @@
-"""Entrypoint per il training dei modelli di classificazione MGMT (Task 2 e Task 3).
+"""Entrypoint for training MGMT classification models (Task 2 and Task 3).
 
-Supporta sia baseline supervised sui 600 pazienti etichettati sia approcci
-semi-supervised / self-supervised che sfruttano i pazienti unlabelled.
+Supports both the supervised baseline on the 600 labelled patients and
+semi-supervised / self-supervised approaches leveraging unlabelled patients.
 
-Esempio:
+Example:
     python -m scripts.train_cls --config configs/classification.yaml
 """
 
@@ -16,7 +16,7 @@ from src.utils.seed import set_seed
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Training classificatore stato metilazione MGMT.")
+    parser = argparse.ArgumentParser(description="Train MGMT methylation status classifier.")
     parser.add_argument("--config", type=str, default="configs/classification.yaml")
     parser.add_argument("--seed", type=int, default=42)
     return parser.parse_args()
@@ -28,10 +28,10 @@ def main() -> None:
     paths = ProjectPaths.from_env()
     cfg = load_yaml_config(args.config)
 
-    print(f"[train_cls] Esperimento: {cfg.get('experiment_name')}")
+    print(f"[train_cls] Experiment: {cfg.get('experiment_name')}")
     print(f"[train_cls] Data dir: {paths.data_dir} | Checkpoints dir: {paths.checkpoints_dir}")
     raise NotImplementedError(
-        "Collegare pipeline classificazione MGMT e salvataggio history (loss + balanced accuracy per appendice)."
+        "Connect the MGMT classification pipeline and history saving (loss + balanced accuracy for the appendix)."
     )
 
 

@@ -1,15 +1,15 @@
-"""Genera lo split ufficiale e condiviso del gruppo a livello di paziente.
+"""Generate the team's official shared patient-level split.
 
-Da eseguire UNA VOLTA SOLA (in locale o su Colab) e committare l'output
-`data/splits/splits.csv` su `main`, così tutti i modelli del gruppo vengono
-valutati sugli stessi pazienti senza data leakage.
+Run ONCE (locally or on Colab) and commit the output
+`data/splits/splits.csv` to `main`, so all team models are
+evaluated on the exact same patients without data leakage.
 
-Schema verificato di `training_metadata.xlsx`:
-- `ID`: nome della cartella del paziente dentro `training_images/`
-- `MGMT value`: 0, 1 oppure NaN (600 pazienti etichettati su 1384)
-- `Cohort ID`: centro di provenienza (8 centri)
+Verified schema of `training_metadata.xlsx`:
+- `ID`: patient folder name inside `training_images/`
+- `MGMT value`: 0, 1, or NaN (600 labelled patients out of 1384)
+- `Cohort ID`: center of origin (8 centers)
 
-Esempio:
+Example:
     python -m scripts.create_splits --seed 42 --val-ratio 0.15 --test-ratio 0.15
 """
 
@@ -24,22 +24,22 @@ from src.utils.seed import set_seed
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Crea split train/val/test condivisi a livello di paziente."
+        description="Create shared patient-level train/val/test splits."
     )
-    parser.add_argument("--seed", type=int, default=42, help="Seed per riproducibilità.")
-    parser.add_argument("--val-ratio", type=float, default=0.15, help="Frazione validation set.")
-    parser.add_argument("--test-ratio", type=float, default=0.15, help="Frazione internal test set.")
+    parser.add_argument("--seed", type=int, default=42, help="Seed for reproducibility.")
+    parser.add_argument("--val-ratio", type=float, default=0.15, help="Validation set fraction.")
+    parser.add_argument("--test-ratio", type=float, default=0.15, help="Internal test set fraction.")
     parser.add_argument(
         "--output",
         type=Path,
         default=None,
-        help="Path file CSV di output (default: data/splits/splits.csv).",
+        help="Output CSV file path (default: data/splits/splits.csv).",
     )
     return parser.parse_args()
 
 
 def _safe_stratify_key(series):
-    """Raggruppa eventuali strati troppo rari (< 3 campioni) per evitare errori nello split."""
+    """Group any overly rare strata (< 3 samples) to avoid errors during splitting."""
     counts = series.value_counts()
     rare = counts[counts < 3].index
     return series.where(~series.isin(rare), other="RARE_STRATUM")
@@ -56,22 +56,22 @@ def main() -> None:
 
     if not paths.metadata_path.exists():
         raise FileNotFoundError(
-            f"Metadata non trovato in {paths.metadata_path}. "
-            "Imposta DATA_DIR nel file .env o monta Google Drive su Colab."
+            f"Metadata not found at {paths.metadata_path}. "
+            "Set DATA_DIR in the .env file or mount Google Drive on Colab."
         )
 
     df = pd.read_excel(paths.metadata_path)
     df["patient_id"] = df["ID"].astype(str).str.strip()
     df["cohort_id"] = df["Cohort ID"].astype(int)
-    df["mgmt_label"] = df["MGMT value"]  # 0.0, 1.0 o NaN
+    df["mgmt_label"] = df["MGMT value"]  # 0.0, 1.0 or NaN
     df["has_mgmt"] = df["mgmt_label"].notna()
 
-    # Controlla la presenza della maschera seg.nii.gz per ciascun paziente
+    # Check the presence of the seg.nii.gz mask for each patient
     df["has_seg"] = df["patient_id"].apply(
         lambda pid: (paths.images_dir / pid / "seg.nii.gz").exists()
     )
 
-    # Chiave di stratificazione composta: centro + presenza maschera + stato MGMT (0 / 1 / missing)
+    # Composite stratification key: center + mask presence + MGMT status (0 / 1 / missing)
     mgmt_cat = df["mgmt_label"].fillna(-1).astype(int).astype(str)
     strat_key = (
         df["cohort_id"].astype(str)
@@ -108,8 +108,8 @@ def main() -> None:
     output_path.parent.mkdir(parents=True, exist_ok=True)
     df[out_cols].to_csv(output_path, index=False)
 
-    print(f"Split salvato in: {output_path}")
-    print("\nRiepilogo per split:")
+    print(f"Split saved to: {output_path}")
+    print("\nSummary by split:")
     summary = df.groupby("split").agg(
         patients=("patient_id", "count"),
         with_seg=("has_seg", "sum"),
